@@ -406,7 +406,7 @@ img{border-radius:14px}
 @media(max-width:700px){
  .card,article.card,.panel,.tile,.product-card,.shop-card,.commerce-card{border-radius:16px!important}
 }
- .map-demo{min-height:360px;background:#e8eddf;position:relative}.map-demo #discoverMap{height:360px;width:100%;min-height:360px;z-index:1}.map-credit{position:absolute;bottom:3px;right:7px;z-index:500;background:#fffdf0d9;padding:2px 6px;border-radius:5px;font-size:10px;color:#173f32;margin:0}.map-demo .map-label{z-index:500;pointer-events:none}@media(max-width:760px){.map-demo,.map-demo #discoverMap{min-height:300px;height:300px}} </style>
+ .map-demo{min-height:360px;background:#e8eddf;position:relative}.map-demo #discoverMap{height:360px;width:100%;min-height:360px;z-index:1}.map-credit{position:absolute;bottom:3px;right:7px;z-index:500;background:#fffdf0d9;padding:2px 6px;border-radius:5px;font-size:10px;color:#173f32;margin:0}.map-demo .map-label{z-index:500;pointer-events:none}@media(max-width:760px){.map-demo,.map-demo #discoverMap{min-height:300px;height:300px}} .language-label{font-size:12px;font-weight:700;color:var(--forest);white-space:nowrap}.language-select{border:1px solid #b7cdbd;background:#fffefa;color:var(--forest);border-radius:99px;padding:8px 12px;font:700 12px system-ui;cursor:pointer;max-width:130px}.google-translate-hidden{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}.goog-te-banner-frame,.goog-te-gadget,.goog-te-menu-value{display:none!important}body{top:0!important}#google_translate_element select{display:none!important}@media(max-width:560px){.language-label span{display:none}.language-select{padding:7px 9px;max-width:105px}}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2';"></script>
 <script src="assets/mousse-config.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script></head>
@@ -576,7 +576,7 @@ img{border-radius:14px}
   <div class="sidebottom"><strong>MOUSSE · DÉMO</strong>Une plateforme pensée pour les commerces indépendants.</div>
 </aside>
 <main class="main" id="main-content">
-<header class="top"><div class="crumb" id="breadcrumb">Votre espace · Accueil</div><div style="display:flex;align-items:center;gap:12px"><div class="user"><div class="avatar">M</div><div class="usertext"><strong id="topshop">Ma boutique</strong><br><span class="muted">Mode présentation</span></div></div><button class="btn light hidden" id="merchantSignOut" type="button" style="padding:8px 14px;font-size:13px;box-shadow:none">↪ Se déconnecter</button></div></header>
+<header class="top"><div class="crumb" id="breadcrumb">Votre espace · Accueil</div><div style="display:flex;align-items:center;gap:12px"><label for="mousseLanguage" class="language-label">🌐 <span>Langue</span></label><select id="mousseLanguage" class="language-select" aria-label="Choisir la langue"><option value="fr">Français</option><option value="en">English</option></select><div id="google_translate_element" class="google-translate-hidden"></div><div class="user"><div class="avatar">M</div><div class="usertext"><strong id="topshop">Ma boutique</strong><br><span class="muted">Mode présentation</span></div></div><button class="btn light hidden" id="merchantSignOut" type="button" style="padding:8px 14px;font-size:13px;box-shadow:none">↪ Se déconnecter</button></div></header>
 <div class="content">
 <section class="view active" id="view-accueil" aria-labelledby="home-title">
   
@@ -1230,6 +1230,30 @@ document.getElementById('savedDeliveryAddress')?.addEventListener('change',async
 document.addEventListener('DOMContentLoaded',()=>{renderCustomerReviews();renderClientSpace()});
 
 </script>
+<script>
+function mousseGoogleTranslateReady(){
+  const widget=document.querySelector('#google_translate_element select');
+  const picker=document.getElementById('mousseLanguage');
+  if(!widget||!picker)return;
+  const saved=(document.cookie.match(/(?:^|; )googtrans=([^;]+)/)||[])[1]||'';
+  picker.value=decodeURIComponent(saved).endsWith('/en')?'en':'fr';
+  picker.addEventListener('change',()=>{
+    const lang=picker.value;
+    widget.value=lang==='en'?'en':'fr';
+    widget.dispatchEvent(new Event('change',{bubbles:true}));
+    if(lang==='fr'){
+      document.cookie='googtrans=/fr/fr;path=/;max-age=31536000';
+      document.cookie='googtrans=/fr/fr;path=/;domain='+location.hostname+';max-age=31536000';
+      location.reload();
+    }
+  });
+}
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({pageLanguage:'fr',includedLanguages:'en,fr',autoDisplay:false},'google_translate_element');
+  setTimeout(mousseGoogleTranslateReady,1000);
+}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 <script src="assets/mousse-entry.js?v=20261027-0002"></script>
 </body>
 </html>
